@@ -21,6 +21,8 @@ class RegisterApp extends StatelessWidget {
 }
 
 class RegisterPage extends StatefulWidget {
+
+
   const RegisterPage({super.key});
 
   @override
@@ -28,6 +30,8 @@ class RegisterPage extends StatefulWidget {
 }
 
 class _RegisterPageState extends State<RegisterPage> {
+
+
 
   // TODO(Step 3): add the fields
   //   final _formKey = GlobalKey<FormState>();
@@ -56,6 +60,24 @@ class _RegisterPageState extends State<RegisterPage> {
         c.dispose();
       }
       super.dispose();
+    }
+
+
+    void _register() {
+      if (!_formKey.currentState!.validate()) return;
+
+      final name = _name.text.trim();
+      final id = _id.text.trim();
+
+      setState(() => _count++);
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Registered: $name ($id)')),
+      );
+
+      for (final c in [_name, _id, _email, _year]) {
+        c.clear();
+      }
     }
     // TODO(Step 3): Change the title to 'Lab L3 · ' + your student ID.
     // TODO(Step 4): body: Form(key: _formKey) > ListView(padding 16):
@@ -93,7 +115,7 @@ class _RegisterPageState extends State<RegisterPage> {
             ),
             const SizedBox(height: 16),
             FilledButton(
-              onPressed: () => _formKey.currentState!.validate(),
+              onPressed: _register,
               child: const Text('Register'),
             ),
             const SizedBox(height: 16),
